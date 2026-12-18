@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
+/* =========================================
+   ANIMO — GLOBAL DESIGN SYSTEM
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colours */
+  --animo-teal: #079e91;
+  --animo-deep-teal: #08766f;
+  --animo-dark: #183c3a;
+  --animo-mint: #ddf5ee;
+  --animo-light-mint: #eff9f5;
+  --animo-coral: #e87870;
+
+  /* Interface colours */
+  --background: #f8fbf9;
+  --foreground: #183c3a;
+  --surface: #ffffff;
+  --muted: #718581;
+  --border: #e6efeb;
+
+  /* Typography */
+  --font-body: Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-animo-teal: var(--animo-teal);
+  --color-animo-deep: var(--animo-deep-teal);
+  --color-animo-dark: var(--animo-dark);
+  --color-animo-mint: var(--animo-mint);
+  --color-animo-coral: var(--animo-coral);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL RESET & BASE STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   ANIMO REUSABLE STYLES
+========================================= */
+
+.animo-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.animo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+.animo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(24, 60, 58, 0.07);
+}
+
+.animo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-weight: 600;
+  transition: all 200ms ease;
+}
+
+.animo-button-primary {
+  background: var(--animo-teal);
+  color: white;
+}
+
+.animo-button-primary:hover {
+  background: var(--animo-deep-teal);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 700ms ease both;
+}
+
+@keyframes gentleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+/* =========================================
+   RESPONSIVE STYLES
+========================================= */
+
+@media (max-width: 768px) {
+  .animo-container {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .animo-container {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
