@@ -1,13 +1,12 @@
 
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Heart, PawPrint } from "lucide-react";
-import Navbar from "@/components/layout/Navbar";
 
 export default function Hero() {
     return (
         <section
             id="home"
-            className="relative z-10 isolate min-h-[720px] scroll-mt-24 overflow-hidden bg-[#123D36] sm:min-h-[780px] lg:min-h-[850px]"
+            className="relative z-0 isolate min-h-[720px] scroll-mt-24 overflow-hidden bg-[#123D36] sm:min-h-[780px] lg:min-h-[850px]"
         >
             {/* Background photograph */}
             <div
@@ -29,12 +28,8 @@ export default function Hero() {
             <div className="pointer-events-none absolute -right-20 top-40 -z-10 h-80 w-80 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-10 top-52 -z-10 h-60 w-60 rounded-full border border-white/10" />
 
-            {/* Navigation */}
-            <Navbar />
-
             {/* Hero content */}
             <div className="animo-container flex min-h-[720px] items-center pb-16 pt-24 sm:min-h-[780px] sm:pt-28 lg:min-h-[850px] lg:pt-32">
-
                 <div className="max-w-3xl -translate-y-10 animate-fade-up">
 
                     {/* Eyebrow label */}
@@ -62,7 +57,6 @@ export default function Hero() {
 
                     {/* CTA buttons */}
                     <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-
                         <Link
                             href="#services"
                             className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#079E91] px-8 py-4 text-[15px] font-semibold text-white shadow-xl shadow-black/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#08B3A2]"
@@ -80,12 +74,10 @@ export default function Hero() {
                         >
                             Discover Animo
                         </Link>
-
                     </div>
 
                     {/* Trust points */}
                     <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/20 pt-7">
-
                         <div className="flex items-center gap-2.5 text-sm text-white/85">
                             <ShieldCheck size={19} className="text-[#75E3CB]" />
                             Trusted Providers
@@ -100,7 +92,6 @@ export default function Hero() {
                             <PawPrint size={19} className="text-[#75E3CB]" />
                             All Pets Welcome
                         </div>
-
                     </div>
                 </div>
             </div>

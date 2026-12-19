@@ -14,7 +14,6 @@ const navLinks = [
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    // Three navbar states
     const [navMode, setNavMode] = useState<
         "top" | "floating" | "solid"
     >("top");
@@ -23,25 +22,44 @@ export default function Navbar() {
 
     useEffect(() => {
         const hero = document.getElementById("home");
+        const services = document.getElementById("services");
+
         if (!hero) return;
 
         const handleScroll = () => {
-            const heroBottom = hero.getBoundingClientRect().bottom;
             const navbarHeight =
                 headerRef.current?.getBoundingClientRect().height ?? 96;
 
+            const heroBottom = hero.getBoundingClientRect().bottom;
+
+            const servicesRect =
+                services?.getBoundingClientRect();
+
             const scrollPosition = window.scrollY;
 
-            if (heroBottom <= navbarHeight) {
-                // Reached the white section
-                setNavMode("solid");
-            } else if (scrollPosition > 10) {
-                // Scrolling over the hero
-                setNavMode("floating");
-            } else {
-                // At the very top
-                setNavMode("top");
+            // Still within the Hero section
+            if (heroBottom > navbarHeight) {
+                if (scrollPosition > 10) {
+                    setNavMode("floating");
+                } else {
+                    setNavMode("top");
+                }
+
+                return;
             }
+
+            // Within the Services section
+            if (
+                servicesRect &&
+                servicesRect.top <= navbarHeight &&
+                servicesRect.bottom > navbarHeight
+            ) {
+                setNavMode("floating");
+                return;
+            }
+
+            // Other sections, including Discover
+            setNavMode("solid");
         };
 
         handleScroll();
@@ -65,9 +83,9 @@ export default function Navbar() {
     return (
         <header
             ref={headerRef}
-            className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ease-in-out ${isSolid
-                    ? "border-white/10 bg-[#123D36]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
-                    : "border-transparent bg-transparent shadow-none"
+            className={`fixed inset-x-0 top-0 z-[1000] border-b transition-all duration-500 ease-in-out ${isSolid
+                ? "border-white/10 bg-[#123D36]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
+                : "border-transparent bg-transparent shadow-none"
                 }`}
         >
             <nav className="animo-container flex h-20 items-center justify-between lg:h-24">
@@ -77,27 +95,20 @@ export default function Navbar() {
                     href="#home"
                     aria-label="Animo home"
                     className={`group flex items-center gap-2.5 rounded-full border transition-all duration-500 ${isFloating
-                            ? "border-white/20 bg-white/15 px-3 py-2 shadow-sm backdrop-blur-xl"
-                            : "border-transparent bg-transparent px-0 py-0"
+                        ? "border-white/20 bg-white/15 px-3 py-2 shadow-sm backdrop-blur-xl"
+                        : "border-transparent bg-transparent px-0 py-0"
                         }`}
                 >
-                    {/* Paw icon */}
                     <div
                         className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-500 ${isSolid
-                                ? "bg-[#DDF5EE] text-[#08766F]"
-                                : "bg-white/15 text-white"
-                            } ${isTop
-                                ? "backdrop-blur-md"
-                                : ""
+                            ? "bg-[#DDF5EE] text-[#08766F]"
+                            : "bg-white/15 text-white"
+                            } ${isTop ? "backdrop-blur-md" : ""
                             } group-hover:rotate-[-8deg]`}
                     >
-                        <PawPrint
-                            size={27}
-                            strokeWidth={2.2}
-                        />
+                        <PawPrint size={27} strokeWidth={2.2} />
                     </div>
 
-                    {/* Wordmark */}
                     <span className="pr-2 text-[28px] font-bold tracking-tight text-white">
                         animo<span className="text-[#75E3CB]">.</span>
                     </span>
@@ -106,8 +117,8 @@ export default function Navbar() {
                 {/* Desktop navigation */}
                 <div
                     className={`hidden items-center gap-9 rounded-full border transition-all duration-500 md:flex ${isFloating
-                            ? "border-white/20 bg-white/10 px-7 py-4 shadow-sm backdrop-blur-xl"
-                            : "border-transparent bg-transparent px-0 py-0"
+                        ? "border-white/20 bg-white/10 px-7 py-4 shadow-sm backdrop-blur-xl"
+                        : "border-transparent bg-transparent px-0 py-0"
                         }`}
                 >
                     {navLinks.map((link) => (
@@ -138,11 +149,7 @@ export default function Navbar() {
                     onClick={() => setMobileOpen(!mobileOpen)}
                     className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white backdrop-blur-md md:hidden"
                 >
-                    {mobileOpen ? (
-                        <X size={23} />
-                    ) : (
-                        <Menu size={23} />
-                    )}
+                    {mobileOpen ? <X size={23} /> : <Menu size={23} />}
                 </button>
             </nav>
 
