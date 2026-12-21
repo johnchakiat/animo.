@@ -11,6 +11,53 @@ const navLinks = [
     { label: "Contact", href: "#contact" },
 ];
 
+function hasGreenBackground(section: HTMLElement) {
+    // Services uses a layered gradient background.
+    if (section.id === "services") return true;
+
+    const styles = window.getComputedStyle(section);
+    const background = styles.backgroundColor;
+
+    const rgb = background.match(
+        /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/
+    );
+
+    if (rgb) {
+        const red = Number(rgb[1]);
+        const green = Number(rgb[2]);
+        const blue = Number(rgb[3]);
+
+        if (
+            green > red * 1.2 &&
+            green > blue * 0.95 &&
+            green - red > 15
+        ) {
+            return true;
+        }
+    }
+
+    // Also recognise green gradient backgrounds.
+    const gradientColors = styles.backgroundImage.matchAll(
+        /rgb\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)\s*\)/g
+    );
+
+    for (const color of gradientColors) {
+        const red = Number(color[1]);
+        const green = Number(color[2]);
+        const blue = Number(color[3]);
+
+        if (
+            green > red * 1.2 &&
+            green > blue * 0.95 &&
+            green - red > 15
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -22,7 +69,6 @@ export default function Navbar() {
 
     useEffect(() => {
         const hero = document.getElementById("home");
-        const services = document.getElementById("services");
 
         if (!hero) return;
 
@@ -31,34 +77,41 @@ export default function Navbar() {
                 headerRef.current?.getBoundingClientRect().height ?? 96;
 
             const heroBottom = hero.getBoundingClientRect().bottom;
-
-            const servicesRect =
-                services?.getBoundingClientRect();
-
             const scrollPosition = window.scrollY;
 
-            // Still within the Hero section
+            // Hero: transparent at the top, floating while scrolling.
             if (heroBottom > navbarHeight) {
-                if (scrollPosition > 10) {
-                    setNavMode("floating");
-                } else {
-                    setNavMode("top");
-                }
-
+                setNavMode(scrollPosition > 10 ? "floating" : "top");
                 return;
             }
 
-            // Within the Services section
+            // Identify the section currently underneath the navbar.
+            const sections = document.querySelectorAll<HTMLElement>("section");
+
+            let currentSection: HTMLElement | null = null;
+
+            for (const section of sections) {
+                const rect = section.getBoundingClientRect();
+
+                if (
+                    rect.top <= navbarHeight + 8 &&
+                    rect.bottom > navbarHeight + 8
+                ) {
+                    currentSection = section;
+                    break;
+                }
+            }
+
+            // Green backgrounds: floating bubble navbar.
             if (
-                servicesRect &&
-                servicesRect.top <= navbarHeight &&
-                servicesRect.bottom > navbarHeight
+                currentSection &&
+                hasGreenBackground(currentSection)
             ) {
                 setNavMode("floating");
                 return;
             }
 
-            // Other sections, including Discover
+            // White/light backgrounds: full-width solid navbar.
             setNavMode("solid");
         };
 
@@ -84,8 +137,8 @@ export default function Navbar() {
         <header
             ref={headerRef}
             className={`fixed inset-x-0 top-0 z-[1000] border-b transition-all duration-500 ease-in-out ${isSolid
-                ? "border-white/10 bg-[#123D36]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
-                : "border-transparent bg-transparent shadow-none"
+                    ? "border-white/10 bg-[#123D36]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
+                    : "border-transparent bg-transparent shadow-none"
                 }`}
         >
             <nav className="animo-container flex h-20 items-center justify-between lg:h-24">
@@ -95,14 +148,14 @@ export default function Navbar() {
                     href="#home"
                     aria-label="Animo home"
                     className={`group flex items-center gap-2.5 rounded-full border transition-all duration-500 ${isFloating
-                        ? "border-white/20 bg-white/15 px-3 py-2 shadow-sm backdrop-blur-xl"
-                        : "border-transparent bg-transparent px-0 py-0"
+                            ? "border-white/20 bg-white/15 px-3 py-2 shadow-sm backdrop-blur-xl"
+                            : "border-transparent bg-transparent px-0 py-0"
                         }`}
                 >
                     <div
                         className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-500 ${isSolid
-                            ? "bg-[#DDF5EE] text-[#08766F]"
-                            : "bg-white/15 text-white"
+                                ? "bg-[#DDF5EE] text-[#08766F]"
+                                : "bg-white/15 text-white"
                             } ${isTop ? "backdrop-blur-md" : ""
                             } group-hover:rotate-[-8deg]`}
                     >
@@ -117,8 +170,8 @@ export default function Navbar() {
                 {/* Desktop navigation */}
                 <div
                     className={`hidden items-center gap-9 rounded-full border transition-all duration-500 md:flex ${isFloating
-                        ? "border-white/20 bg-white/10 px-7 py-4 shadow-sm backdrop-blur-xl"
-                        : "border-transparent bg-transparent px-0 py-0"
+                            ? "border-white/20 bg-white/10 px-7 py-4 shadow-sm backdrop-blur-xl"
+                            : "border-transparent bg-transparent px-0 py-0"
                         }`}
                 >
                     {navLinks.map((link) => (
